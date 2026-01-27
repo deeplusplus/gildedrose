@@ -13,7 +13,7 @@ public class Program
         IList<IMagicBox> magicBoxes = new List<IMagicBox>
         {
             new StandardItemMagicBox(new Item {Name = "+5 Dexterity Vest", SellIn = 10, Quality = 20}),
-            new BrokenMagicBox(new Item {Name = "Aged Brie", SellIn = 2, Quality = 0}),
+            new AgedBrieMagicBox(new Item {Name = "Aged Brie", SellIn = 2, Quality = 0}),
             new StandardItemMagicBox(new Item {Name = "Elixir of the Mongoose", SellIn = 5, Quality = 7}),
             new LegendaryItemMagicBox(new Item {Name = "Sulfuras, Hand of Ragnaros", SellIn = 0, Quality = 80}),
             new LegendaryItemMagicBox(new Item {Name = "Sulfuras, Hand of Ragnaros", SellIn = -1, Quality = 80}),
@@ -54,7 +54,7 @@ public class Program
             for (var magicBoxIndex = 0; magicBoxIndex < magicBoxes.Count; magicBoxIndex++)
             {
                 Console.WriteLine(magicBoxes[magicBoxIndex].GetStringForDay(day));
-                if(magicBoxIndex != 3 || magicBoxIndex != 4 || magicBoxIndex != 0 || magicBoxIndex != 2)
+                if(magicBoxIndex != 3 && magicBoxIndex != 4 && magicBoxIndex != 0 && magicBoxIndex != 2 && magicBoxIndex != 1)
                     magicBoxes[magicBoxIndex] = GildedRose.UpdateQuality(magicBoxes[magicBoxIndex]);
             }
             Console.WriteLine("");

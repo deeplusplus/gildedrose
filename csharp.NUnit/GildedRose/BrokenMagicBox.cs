@@ -26,7 +26,7 @@ public class BrokenMagicBox : IMagicBox
         throw new System.NotImplementedException();
     }
 
-    public int GetSellIn(int days)
+    public int GetSellInForDay(int days)
     {
         throw new System.NotImplementedException();
     }

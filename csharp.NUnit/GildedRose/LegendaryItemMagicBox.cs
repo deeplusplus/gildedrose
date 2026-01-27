@@ -30,13 +30,13 @@ public class LegendaryItemMagicBox : IMagicBox
         return _initialQuality;
     }
 
-    public int GetSellIn(int days)
+    public int GetSellInForDay(int days)
     {
         return _initialSellIn;
     }
 
     public string GetStringForDay(int days)
     {
-         return $"{GetName()}, {GetSellIn(days)}, {GetQuality(days)}";
+         return $"{GetName()}, {GetSellInForDay(days)}, {GetQuality(days)}";
     }
 }

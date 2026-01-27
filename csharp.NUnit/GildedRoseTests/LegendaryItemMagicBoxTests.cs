@@ -15,7 +15,7 @@ public class LegendaryItemMagicBoxTests
         IMagicBox legendaryMagicBox = new LegendaryItemMagicBox(testItem);
 
         Assert.That(legendaryMagicBox.GetQuality(givenDays), Is.EqualTo(testItem.Quality));
-        Assert.That(legendaryMagicBox.GetSellIn(givenDays), Is.EqualTo(testItem.SellIn));
+        Assert.That(legendaryMagicBox.GetSellInForDay(givenDays), Is.EqualTo(testItem.SellIn));
         Assert.That(legendaryMagicBox.GetName(), Is.EqualTo(testItem.Name));
         Assert.That(legendaryMagicBox.GetStringForDay(givenDays), Is.EqualTo($"{testItem.Name}, {testItem.SellIn}, {testItem.Quality}"));
     }

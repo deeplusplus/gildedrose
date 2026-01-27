@@ -7,7 +7,7 @@ public interface IMagicBox
 {
     public Item GetItem();
     public String GetName();
-    public int GetSellIn(int days);
+    public int GetSellInForDay(int days);
     public int GetQuality(int days);
     public string GetStringForDay(int days);
 }

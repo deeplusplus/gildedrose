@@ -37,13 +37,13 @@ public class StandardItemMagicBox : IMagicBox
         return Math.Min(Math.Max(0, quality), 50);
     }
 
-    public int GetSellIn(int days)
+    public int GetSellInForDay(int days)
     {
         return _initialSellIn - days;
     }
 
     public string GetStringForDay(int days)
     {
-        return $"{GetName()}, {GetSellIn(days)}, {GetQuality(days)}";
+        return $"{GetName()}, {GetSellInForDay(days)}, {GetQuality(days)}";
     }
 }

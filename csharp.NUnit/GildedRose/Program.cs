@@ -52,7 +52,7 @@ public class Program
             Console.WriteLine("name, sellIn, quality");
             for (var j = 0; j < items.Count; j++)
             {
-                Console.WriteLine(items[j]._name + ", " + items[j]._initialSellIn + ", " + items[j].GetQualityForDay(i));
+                Console.WriteLine(items[j]._name + ", " + (items[j]._initialSellIn - i) + ", " + items[j].GetQualityForDay(i));
             }
             Console.WriteLine("");
             // app.UpdateQuality();

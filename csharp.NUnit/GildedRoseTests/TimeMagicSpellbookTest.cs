@@ -108,14 +108,27 @@ public class TimeMagicSpellbookTests
     }
 
     [TestCase(0, 10, 10, 10)]
-    [TestCase(1, 10, 10, 8)]
-    [TestCase(2, 10, 10, 6)]
-    [TestCase(3, 10, 10, 4)]
-    public void TestConjuredItemMagicDeterioratesByOneQualityPerDay(int days, int sellIn, int quality, int expectedQualityForDay)
+    [TestCase(1, 10, 10, 9)]
+    [TestCase(2, 10, 10, 8)]
+    [TestCase(3, 10, 10, 7)]
+    public void TestConjuredItemMagicDeterioratesByOneQualityPerDayPriorToSellIn(int days, int sellIn, int quality, int expectedQualityForDay)
     {
         int actualQualityForDay = TimeMagicSpellbook.GetQualityForConjuredItem(days, sellIn, quality);
 
         Assert.That(expectedQualityForDay, Is.EqualTo(actualQualityForDay));
+    }
+
+    [TestCase(0, 3, 10, 10)]
+    [TestCase(1, 3, 10, 9)]
+    [TestCase(2, 3, 10, 8)]
+    [TestCase(3, 3, 10, 7)]
+    [TestCase(4, 3, 10, 5)]
+    [TestCase(5, 3, 10, 3)]
+    public void TestConjuredItemMagicDeterioratesByTwoQualityPerDayAfterSellIn(int days, int sellIn, int quality, int expectedQualityForDay)
+    {
+        int actualQualityForDay = TimeMagicSpellbook.GetQualityForConjuredItem(days, sellIn, quality);
+
+        Assert.That(actualQualityForDay, Is.EqualTo(expectedQualityForDay));
     }
 
     [TestCase(1000, 10, 10, 0)]

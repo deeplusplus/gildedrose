@@ -43,7 +43,7 @@ public static class TimeMagicSpellbook
     {
         if(sellIn - days >= 0)
             return (-1 * days) + quality;
-        return Math.Max(0, (-2 * days) + quality);
+        return Math.Max(0, (-2 * days) + quality + sellIn);
     }
 
     public static int GetQualityForLegendaryItem(int day, int sellIn, int quality)
@@ -53,7 +53,11 @@ public static class TimeMagicSpellbook
 
     public static int GetQualityForStandardItem(int day, int sellIn, int quality)
     {
-        int unlimitedQuality = day <= sellIn ? (-1 * day) + quality :  (-2 * day) + quality + sellIn;
+        int unlimitedQuality;
+        if(day <= sellIn)
+            unlimitedQuality =(-1 * day) + quality;
+        else
+            unlimitedQuality = (-2 * day) + quality + sellIn;
 
         return Math.Max(0, unlimitedQuality);
     }

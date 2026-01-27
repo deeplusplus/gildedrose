@@ -7,7 +7,7 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        Console.WriteLine("OMGHAI!!");
+        Console.WriteLine("OMGHAI!");
 
         IList<MagicTimeBox> items = new List<MagicTimeBox>
         {

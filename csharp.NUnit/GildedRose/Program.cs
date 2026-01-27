@@ -46,13 +46,18 @@ public class Program
             days = int.Parse(args[0]) + 1;
         }
 
+        string name;
+        int sellIn;
+
         for (var i = 0; i < days; i++)
         {
             Console.WriteLine("-------- day " + i + " --------");
             Console.WriteLine("name, sellIn, quality");
             for (var j = 0; j < items.Count; j++)
             {
-                Console.WriteLine(items[j]._name + ", " + (items[j]._initialSellIn - i) + ", " + items[j].GetQualityForDay(i));
+                name = items[j]._name;
+                sellIn = items[j]._name.Contains("Sulfuras") ? items[j]._initialSellIn : items[j]._initialSellIn - i;
+                Console.WriteLine(name + ", " + sellIn + ", " + items[j].GetQualityForDay(i));
             }
             Console.WriteLine("");
             // app.UpdateQuality();

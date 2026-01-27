@@ -8,6 +8,8 @@ using System.Threading.Tasks;
 using VerifyNUnit;
 
 using NUnit.Framework;
+using DiffEngine;
+using VerifyTests;
 
 namespace GildedRoseTests;
 
@@ -16,6 +18,9 @@ public class ApprovalTest
     [Test]
     public Task ThirtyDays()
     {
+        VerifyDiffPlex.Initialize(VerifyTests.DiffPlex.OutputType.Minimal);
+        VerifierSettings.InitializePlugins();
+        
         var fakeOutput = new StringBuilder();
         Console.SetOut(new StringWriter(fakeOutput));
         Console.SetIn(new StringReader($"a{Environment.NewLine}"));

@@ -7,38 +7,38 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        Console.WriteLine("OMGHAI!");
+        Console.WriteLine("OMGHAI!!");
 
-        IList<Item> items = new List<Item>
+        IList<MagicTimeBox> items = new List<MagicTimeBox>
         {
-            new Item {Name = "+5 Dexterity Vest", SellIn = 10, Quality = 20},
-            new Item {Name = "Aged Brie", SellIn = 2, Quality = 0},
-            new Item {Name = "Elixir of the Mongoose", SellIn = 5, Quality = 7},
-            new Item {Name = "Sulfuras, Hand of Ragnaros", SellIn = 0, Quality = 80},
-            new Item {Name = "Sulfuras, Hand of Ragnaros", SellIn = -1, Quality = 80},
-            new Item
+            new MagicTimeBox(new Item {Name = "+5 Dexterity Vest", SellIn = 10, Quality = 20}, TimeMagicSpellbook.GetQualityForStandardItem),
+            new MagicTimeBox(new Item {Name = "Aged Brie", SellIn = 2, Quality = 0}, TimeMagicSpellbook.GetQualityForAgedBrieItem),
+            new MagicTimeBox(new Item {Name = "Elixir of the Mongoose", SellIn = 5, Quality = 7}, TimeMagicSpellbook.GetQualityForStandardItem),
+            new MagicTimeBox(new Item {Name = "Sulfuras, Hand of Ragnaros", SellIn = 0, Quality = 80}, TimeMagicSpellbook.GetQualityForLegendaryItem),
+            new MagicTimeBox(new Item {Name = "Sulfuras, Hand of Ragnaros", SellIn = -1, Quality = 80}, TimeMagicSpellbook.GetQualityForLegendaryItem),
+            new MagicTimeBox(new Item
             {
                 Name = "Backstage passes to a TAFKAL80ETC concert",
                 SellIn = 15,
                 Quality = 20
-            },
-            new Item
+            }, TimeMagicSpellbook.GetQualityForBackStagePasses),
+            new MagicTimeBox(new Item
             {
                 Name = "Backstage passes to a TAFKAL80ETC concert",
                 SellIn = 10,
                 Quality = 49
-            },
-            new Item
+            }, TimeMagicSpellbook.GetQualityForBackStagePasses),
+            new MagicTimeBox(new Item
             {
                 Name = "Backstage passes to a TAFKAL80ETC concert",
                 SellIn = 5,
                 Quality = 49
-            },
-            // this conjured item does not work properly yet
-            new Item {Name = "Conjured Mana Cake", SellIn = 3, Quality = 6}
+            }, TimeMagicSpellbook.GetQualityForBackStagePasses),
+            new MagicTimeBox(
+            new Item {Name = "Conjured Mana Cake", SellIn = 3, Quality = 6}, TimeMagicSpellbook.GetQualityForConjuredItem)
         };
 
-        var app = new GildedRose(items);
+        // var app = new GildedRose(items);
 
         int days = 2;
         if (args.Length > 0)
@@ -52,10 +52,10 @@ public class Program
             Console.WriteLine("name, sellIn, quality");
             for (var j = 0; j < items.Count; j++)
             {
-                Console.WriteLine(items[j].Name + ", " + items[j].SellIn + ", " + items[j].Quality);
+                Console.WriteLine(items[j]._name + ", " + items[j]._initialSellIn + ", " + items[j].GetQualityForDay(i));
             }
             Console.WriteLine("");
-            app.UpdateQuality();
+            // app.UpdateQuality();
         }
     }
 }

@@ -38,7 +38,7 @@ public class Program
             new Item {Name = "Conjured Mana Cake", SellIn = 3, Quality = 6}
         };
 
-        var app = new GildedRose(items);
+        // var app = new GildedRose(items);
 
         int days = 2;
         if (args.Length > 0)
@@ -46,16 +46,17 @@ public class Program
             days = int.Parse(args[0]) + 1;
         }
 
-        for (var i = 0; i < days; i++)
+        for (var day = 0; day < days; day++)
         {
-            Console.WriteLine("-------- day " + i + " --------");
+            Console.WriteLine("-------- day " + day + " --------");
             Console.WriteLine("name, sellIn, quality");
-            for (var j = 0; j < items.Count; j++)
+            for (var itemIndex = 0; itemIndex < items.Count; itemIndex++)
             {
-                Console.WriteLine(items[j].Name + ", " + items[j].SellIn + ", " + items[j].Quality);
+                Console.WriteLine(items[itemIndex].Name + ", " + items[itemIndex].SellIn + ", " + items[itemIndex].Quality);
+                GildedRose.UpdateQuality(items[itemIndex]);
             }
             Console.WriteLine("");
-            app.UpdateQuality();
+
         }
     }
 }
